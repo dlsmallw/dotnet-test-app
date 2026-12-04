@@ -1,0 +1,50 @@
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
+
+# Build results
+**/*/bin/
+**/*/obj/
+**/*/debug/
+**/*/release/
+**/*/publish/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.user
+*.suo
+*.sln.docstates
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+project.lock.json
+
+# Test results & coverage
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# Secrets & local overrides
+.env
+.env.*
+appsettings.*.local.json
+*.pfx
+
+# OS files
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
