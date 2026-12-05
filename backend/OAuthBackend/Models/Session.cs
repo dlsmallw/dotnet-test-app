@@ -3,7 +3,7 @@ namespace OAuthBackend.Models;
 
 public sealed class OAuthSession
 {
-    public required string Id { get; init; }
+    public required string ID { get; init; }
     public required string Provider { get; init; }
     public required string State { get; init; }
     public required string Verifier { get; init; }
