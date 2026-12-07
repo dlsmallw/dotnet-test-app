@@ -13,21 +13,29 @@
     "typecheck": "npm run typecheck:node && npm run typecheck:web",
     "start": "electron-vite preview",
     "dev": "electron-vite dev",
-    "backend:build:win": "dotnet publish ./backend/TestAPI -r win-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend",
-    "backend:build:mac": "dotnet publish ./backend/TestAPI -r osx-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend",
-    "backend:build:linux": "dotnet publish ./backend/TestAPI -r linux-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend",
+    "coreapi:build:win": "dotnet publish ./backend/CoreAPI -r win-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend/coreapi",
+    "coreapi:build:mac": "dotnet publish ./backend/CoreAPI -r osx-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend/coreapi",
+    "coreapi:build:linux": "dotnet publish ./backend/CoreAPI -r linux-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend/coreapi",
+    "oauthapi:build:win": "dotnet publish ./backend/OAuthAPI -r win-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend/oauthapi",
+    "oauthapi:build:mac": "dotnet publish ./backend/OAuthAPI -r osx-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend/oauthapi",
+    "oauthapi:build:linux": "dotnet publish ./backend/OAuthAPI -r linux-x64 --self-contained -p:PublishSingleFile=true -o ./out/backend/oauthapi",
     "build": "npm run typecheck && electron-vite build",
     "postinstall": "install-electron && electron-builder install-app-deps",
     "build:unpack": "npm run build && electron-builder --dir",
-    "build:win": "npm run backend:build:win && npm run build && electron-builder --win",
-    "build:mac": "npm run backend:build:mac && npm run build && electron-builder --mac",
-    "build:linux": "npm run backend:build:linux && npm run build && electron-builder --linux"
+    "build:win": "npm run coreapi:build:win && npm run oauthapi:build:win && npm run build && electron-builder --win",
+    "build:mac": "npm run coreapi:build:mac && npm run oauthapi:build:mac && npm run build && electron-builder --mac",
+    "build:linux": "npm run coreapi:build:linux && npm run oauthapi:build:linux && npm run build && electron-builder --linux"
   },
   "build": {
   "extraResources": [
     {
-      "from": "./out/backend",
-      "to": "backend",
+      "from": "./out/backend/coreapi",
+      "to": "backend/coreapi",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "./out/backend/oauthapi",
+      "to": "backend/oauthapi",
       "filter": ["**/*"]
     }
   ]
