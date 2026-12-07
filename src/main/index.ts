@@ -5,53 +5,88 @@ import icon from '../../resources/icon.png?asset'
 
 import { spawn, ChildProcess } from 'child_process'
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-let backendProcess: ChildProcess | null = null
-let apiPort: number | null = null
-let bin: string = ''
+let coreAPIProcess: ChildProcess | null = null
+let coreAPIPort: number | null = null
+let coreAPIBin: string = ''
 
-// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
+let oauthAPIProcess: ChildProcess | null = null
+let oauthAPIPort: number | null = null
+let oauthAPIBin: string = ''
+
+// let backendProcess: ChildProcess | null = null
+// let apiPort: number | null = null
+// let bin: string = ''
+
 async function startExternalBackend(): Promise<number> {
   return new Promise((resolve, reject) => {
     if (is.dev) {
       // Development: run script directly
-      backendProcess = spawn('dotnet', ['run', '--project', 'backend/AppBackend/TestAPI'], {
+      coreAPIProcess = spawn('dotnet', ['run', '--project', 'backend/CoreAPI'], {
+        stdio: ['ignore', 'pipe', 'pipe']
+      })
+
+      oauthAPIProcess = spawn('dotnet', ['run', '--project', 'backend/OAuthAPI'], {
         stdio: ['ignore', 'pipe', 'pipe']
       })
     } else {
       // Production: run bundled binary from resourcesPath
-      const binPath = join(process.resourcesPath, 'backend', 'TestAPI.exe')
-      bin = binPath
-      backendProcess = spawn(binPath, {
+      coreAPIBin = join(process.resourcesPath, 'backend', 'CoreAPI.exe')
+      oauthAPIBin = join(process.resourcesPath, 'backend', 'OAuthAPI.exe')
+
+      coreAPIProcess = spawn(coreAPIBin, {
+        stdio: ['ignore', 'pipe', 'pipe']
+      })
+      oauthAPIProcess = spawn(oauthAPIBin, {
         stdio: ['ignore', 'pipe', 'pipe']
       })
     }
 
-    backendProcess.stdout?.on('data', (data: Buffer) => {
+    coreAPIProcess.stdout?.on('data', (data: Buffer) => {
       const lines = data.toString().split(/\r?\n/)
       for (const line of lines) {
-        if (line.startsWith('ELECTRON_PORT:')) {
+        if (line.startsWith('ELECTRON_CORE_API_PORT:')) {
           const port = parseInt(line.split(':')[1], 10)
-          apiPort = port
-          console.log(`API Port: ${apiPort}`)
+          coreAPIPort = port
+          console.log(`CoreAPI Port: ${coreAPIPort}`)
           resolve(port)
         }
       }
     })
 
-    backendProcess.stderr?.on('data', (data) => {
+    oauthAPIProcess.stdout?.on('data', (data: Buffer) => {
+      const lines = data.toString().split(/\r?\n/)
+      for (const line of lines) {
+        if (line.startsWith('ELECTRON_OAUTH_API_PORT:')) {
+          const port = parseInt(line.split(':')[1], 10)
+          oauthAPIPort = port
+          console.log(`OAuthAPI Port: ${oauthAPIPort}`)
+          resolve(port)
+        }
+      }
+    })
+
+    coreAPIProcess.stderr?.on('data', (data) => {
       console.error(`Backend Error: ${data}`)
     })
 
-    backendProcess.on('error', (err) => reject(err))
+    oauthAPIProcess.stderr?.on('data', (data) => {
+      console.error(`OAuth Backend Error: ${data}`)
+    })
+
+    coreAPIProcess.on('error', (err) => reject(err))
+    oauthAPIProcess.on('error', (err) => reject(err))
   })
 }
 
 // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 function stopExternalBackend() {
-  if (backendProcess) {
-    backendProcess.kill()
-    backendProcess = null
+  if (coreAPIProcess) {
+    coreAPIProcess.kill()
+    coreAPIProcess = null
+  }
+  if (oauthAPIProcess) {
+    oauthAPIProcess.kill()
+    oauthAPIProcess = null
   }
 }
 
@@ -71,7 +106,7 @@ function createWindow(): void {
 
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
-    mainWindow.webContents.send('backend-bin', bin)
+    mainWindow.webContents.send('backend-bin', coreAPIBin)
   })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
@@ -104,9 +139,11 @@ app.whenReady().then(() => {
 
   // IPC test
   ipcMain.on('ping', async (event) => {
-    const res = await fetch(`http://localhost:${apiPort}/weatherforecast/`)
-    const data = await res.json()
-    event.reply('pong', JSON.stringify(data))
+    const res1 = await fetch(`http://localhost:${coreAPIPort}/health`)
+    const res2 = await fetch(`http://localhost:${oauthAPIPort}/health`)
+    const data1 = await res1.json()
+    const data2 = await res2.json()
+    event.reply('pong', JSON.stringify({ core: data1, oauth: data2 }))
   })
 
   startExternalBackend()
