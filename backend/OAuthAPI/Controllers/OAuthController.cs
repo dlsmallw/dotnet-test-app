@@ -46,4 +46,3 @@ public class OAuthController(OAuthCoordinator coordinator) : ControllerBase
       : NotFound($"Session with ID '{sessionID}' not found.");
   }
 }
-
