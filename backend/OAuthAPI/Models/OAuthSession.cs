@@ -1,5 +1,5 @@
 
-namespace OAuthBackend.Models;
+namespace OAuthAPI.Models;
 
 public sealed class OAuthSession
 {

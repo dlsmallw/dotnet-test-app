@@ -1,4 +1,4 @@
-namespace OAuthBackend.Models;
+namespace OAuthAPI.Models;
 
 public sealed record OAuthStartResponse(
     string SessionId,

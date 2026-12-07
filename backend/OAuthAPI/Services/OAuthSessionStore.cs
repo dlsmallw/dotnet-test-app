@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
-using OAuthBackend.Models;
+using OAuthAPI.Models;
 
-namespace OAuthBackend.Services;
+namespace OAuthAPI.Services;
 
 public sealed class OAuthSessionStore
 {

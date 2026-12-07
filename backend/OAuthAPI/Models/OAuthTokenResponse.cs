@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace OAuthBackend.Models;
+namespace OAuthAPI.Models;
 
 public sealed class OAuthTokenResponse
 {

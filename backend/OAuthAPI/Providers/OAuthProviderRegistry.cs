@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
-using OAuthBackend.Configuration;
+using OAuthAPI.Configuration;
 
-namespace OAuthBackend.Providers;
+namespace OAuthAPI.Providers;
 
 public class OAuthProviderRegistry(IOptions<OAuthOptions> options)
 {

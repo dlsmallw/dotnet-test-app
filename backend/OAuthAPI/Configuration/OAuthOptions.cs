@@ -1,4 +1,4 @@
-namespace OAuthBackend.Configuration;
+namespace OAuthAPI.Configuration;
 
 public sealed class OAuthOptions
 {

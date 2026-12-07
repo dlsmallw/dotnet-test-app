@@ -1,7 +1,7 @@
-using OAuthBackend.Configuration;
-using OAuthBackend.Models;
+using OAuthAPI.Configuration;
+using OAuthAPI.Models;
 
-namespace OAuthBackend.Providers;
+namespace OAuthAPI.Providers;
 
 public interface IOAuthProvider
 {
