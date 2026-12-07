@@ -4,8 +4,9 @@ using System.Text;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 
-namespace OAuthBackend.Services;
+namespace OAuthAPI.Services;
 
+// Represents the result of an OAuth callback, containing the authorization code and state.
 public sealed record OAuthCallbackResult(
   string Code,
   string State
@@ -13,14 +14,18 @@ public sealed record OAuthCallbackResult(
 
 public sealed class OAuthCallbackListener : IAsyncDisposable
 {
+  // The web application instance for handling the OAuth callback.
   private WebApplication? _app;
 
+  // Task completion source to signal when the OAuth callback is received.
   private readonly TaskCompletionSource<OAuthCallbackResult> _completion = new(
     TaskCreationOptions.RunContinuationsAsynchronously
   );
 
+  // The redirect URI that the OAuth provider should redirect to after authorization.
   public string RedirectURI { get; private set; } = "";
 
+  // Starts the OAuth callback listener on a local HTTP server.
   public async Task StartAsync(
     string expectedState,
     CancellationToken cancellationToken
@@ -90,6 +95,7 @@ public sealed class OAuthCallbackListener : IAsyncDisposable
     RedirectURI = new Uri(new Uri(adress), "/callback").ToString();
   }
 
+  // Waits for the OAuth callback to be received or for the timeout/cancellation to occur.
   public Task<OAuthCallbackResult> WaitAsync(
     TimeSpan timeout,
     CancellationToken cancellationToken
@@ -101,12 +107,13 @@ public sealed class OAuthCallbackListener : IAsyncDisposable
     );
   }
 
-    public async ValueTask DisposeAsync()
+  // Stops and kills the OAuth callback listener.
+  public async ValueTask DisposeAsync()
+  {
+    if (_app is not null)
     {
-      if (_app is not null)
-      {
-        await _app.StopAsync();
-        await _app.DisposeAsync();
-      }
+      await _app.StopAsync();
+      await _app.DisposeAsync();
     }
+  }
 }

@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace OAuthBackend.Services;
+namespace OAuthAPI.Services;
 
 public sealed class PKCEService
 {

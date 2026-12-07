@@ -5,8 +5,10 @@ namespace OAuthAPI.Providers;
 
 public class OAuthProviderRegistry(IOptions<OAuthOptions> options)
 {
+  // The configuration options for all OAuth providers, obtained from IOptions<OAuthOptions>.
   private readonly OAuthOptions _options = options.Value;
 
+  // Retrieves an OAuth provider instance by its ID. Throws if the provider is not found or not supported.
   public IOAuthProvider Get(string providerID)
   {
     if (!_options.Providers.TryGetValue(
