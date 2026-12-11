@@ -30,8 +30,8 @@ async function startExternalBackend(): Promise<number> {
       })
     } else {
       // Production: run bundled binary from resourcesPath
-      coreAPIBin = join(process.resourcesPath, 'backend', 'CoreAPI.exe')
-      oauthAPIBin = join(process.resourcesPath, 'backend', 'OAuthAPI.exe')
+      coreAPIBin = join(process.resourcesPath, 'backend/coreapi', 'CoreAPI.exe')
+      oauthAPIBin = join(process.resourcesPath, 'backend/oauthapi', 'OAuthAPI.exe')
 
       coreAPIProcess = spawn(coreAPIBin, {
         stdio: ['ignore', 'pipe', 'pipe']
