@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Application.Api/Application.Api.csproj" />
+    <Project Path="src/Application.Auth/Application.Auth.csproj" />
+    <Project Path="src/Application.Contracts/Application.Contracts.csproj" />
+    <Project Path="src/Application.Core/Application.Core.csproj" />
+    <Project Path="src/Application.Infrastructure/Application.Infrastructure.csproj" />
+    <Project Path="src/Application.Plugins/Application.Plugins.csproj" />
+  </Folder>
+</Solution>
